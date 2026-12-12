@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: #0b0f19;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    background: #131b2e;
+    border: 1px solid #26334d;
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Top Bar with Voice Button */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.app-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.voice-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.voice-btn.listening {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Voice Status Banner */
+.voice-status {
+    background: #0b0f19;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    text-align: center;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mode Tabs */
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #0b0f19;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.tab {
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab.active {
+    background: #38bdf8;
+    color: #0b0f19;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+/* Calculator Screen */
+.screen {
+    background: #0b0f19;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: right;
+    margin-bottom: 16px;
+}
+
+.prev-op {
+    font-size: 13px;
+    color: #64748b;
+    min-height: 18px;
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.curr-op {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* Stable Keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    padding: 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background: #1e293b;
+    color: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+    background: #2b3a52;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-op {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+}
+
+.btn-op:hover {
+    background: rgba(56, 189, 248, 0.25);
+}
+
+.btn-clear {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.btn-equal {
+    background: #38bdf8;
+    color: #0b0f19;
+    font-weight: 800;
+}
+
+/* USD to INR Converter Styles */
+.field-group {
+    margin-bottom: 14px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.input-box {
+    width: 100%;
+    padding: 14px;
+    background: #0b0f19;
+    border: 1px solid #26334d;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    outline: none;
+}
+
+.input-box:focus {
+    border-color: #38bdf8;
+}
+
+.swap-btn {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.conversion-result {
+    background: #0b0f19;
+    border: 1px solid #26334d;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.res-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.res-line:last-child {
+    margin-bottom: 0;
+    padding-top: 10px;
+    border-top: 1px solid #1e293b;
+    font-size: 20px;
+    font-weight: 700;
+    color: #38bdf8;
+}

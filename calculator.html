@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stable Voice & USD-INR Calculator</title>
+    <!-- Linking external CSS file -->
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Top Header + Voice Trigger -->
+    <div class="top-bar">
+        <div class="app-title">Smart Calc + USD</div>
+        <button class="voice-btn" id="voiceBtn" onclick="startVoiceAssistant()">
+            🎤 Ask Voice
+        </button>
+    </div>
+
+    <div class="voice-status" id="voiceStatus">
+        Tap "Ask Voice" &amp; say: "250 plus 150" or "10 dollars in rupees"
+    </div>
+
+    <!-- Switcher Tabs -->
+    <div class="tabs">
+        <button class="tab active" id="tabCalc" onclick="switchView('calcView', this)">Calculator</button>
+        <button class="tab" id="tabUsd" onclick="switchView('usdView', this)">USD ⇄ INR</button>
+    </div>
+
+    <!-- VIEW 1: STABLE CALCULATOR -->
+    <div id="calcView" class="view active">
+        <div class="screen">
+            <div class="prev-op" id="prevOp"></div>
+            <div class="curr-op" id="currOp">0</div>
+        </div>
+
+        <div class="keypad">
+            <button class="btn btn-clear" onclick="clearAll()">AC</button>
+            <button class="btn btn-op" onclick="backspace()">⌫</button>
+            <button class="btn btn-op" onclick="appendOperator('%')">%</button>
+            <button class="btn btn-op" onclick="appendOperator('/')">÷</button>
+
+            <button class="btn" onclick="appendNumber('7')">7</button>
+            <button class="btn" onclick="appendNumber('8')">8</button>
+            <button class="btn" onclick="appendNumber('9')">9</button>
+            <button class="btn btn-op" onclick="appendOperator('*')">×</button>
+
+            <button class="btn" onclick="appendNumber('4')">4</button>
+            <button class="btn" onclick="appendNumber('5')">5</button>
+            <button class="btn" onclick="appendNumber('6')">6</button>
+            <button class="btn btn-op" onclick="appendOperator('-')">−</button>
+
+            <button class="btn" onclick="appendNumber('1')">1</button>
+            <button class="btn" onclick="appendNumber('2')">2</button>
+            <button class="btn" onclick="appendNumber('3')">3</button>
+            <button class="btn btn-op" onclick="appendOperator('+')">+</button>
+
+            <button class="btn" onclick="appendNumber('00')">00</button>
+            <button class="btn" onclick="appendNumber('0')">0</button>
+            <button class="btn" onclick="appendNumber('.')">.</button>
+            <button class="btn btn-equal" onclick="compute(true)">=</button>
+        </div>
+    </div>
+
+    <!-- VIEW 2: USD TO INR CONVERTER -->
+    <div id="usdView" class="view">
+        <div class="field-group">
+            <label id="inputLabel">Enter US Dollars ($ USD)</label>
+            <input type="number" class="input-box" id="amountInput" value="1" min="0" oninput="runConversion()">
+        </div>
+
+        <button class="swap-btn" onclick="toggleDirection()">⇅ Swap USD / INR</button>
+
+        <div class="field-group">
+            <label>Exchange Rate (1 USD in INR ₹)</label>
+            <input type="number" class="input-box" id="rateInput" value="92.40" step="0.01" oninput="runConversion()">
+        </div>
+
+        <div class="conversion-result">
+            <div class="res-line">
+                <span>Direction</span>
+                <span id="dirText">USD → INR</span>
+            </div>
+            <div class="res-line">
+                <span id="outLabel">Rupees (INR)</span>
+                <span id="finalConverted">₹ 92.40</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Linking external JavaScript file -->
+<script src="calculator.js"></script>
+</body>
+</html>
